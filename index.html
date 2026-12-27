@@ -409,7 +409,7 @@
     /* العنوان والحجز المباشر */
     .location-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 24px;
       align-items: start;
     }
@@ -424,9 +424,24 @@
     .address-line {
       font-size: 1.15rem;
       font-weight: 700;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
     }
-    .address-sub { color: #e6d7c3; margin: 0 0 22px; }
+    .address-sub { color: #e6d7c3; margin: 0 0 16px; }
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border: 1px solid rgba(216, 195, 165, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: var(--surface-2);
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
 
     .booking-box {
       background: var(--surface);
@@ -699,12 +714,23 @@
         <div class="location-grid">
           <div class="address-card">
             <h3>موقع العيادة</h3>
-            <p class="address-line" id="addressText">العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم</p>
+            <address class="address-line" id="addressText" style="font-style:normal">
+              العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم
+            </address>
             <p class="address-sub">سهولة وصول من الطريق الرئيسي، ومواعيد منظمة لتقليل الانتظار.</p>
+
+            <div class="map-frame">
+              <iframe
+                id="clinicMapIframe"
+                title="خريطة موقع عيادة د. شريهان الليثي"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="btn" style="background:var(--beige);color:var(--brown-dark)" id="copyAddrBtn">نسخ العنوان</button>
-              <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.45)" target="_blank" rel="noopener"
-                 href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2%D8%A9+%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82+%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A">
+              <button class="btn" style="background:var(--beige);color:var(--brown-dark)" id="copyAddrBtn" type="button">نسخ العنوان</button>
+              <a class="btn btn-outline" id="mapsLinkBtn" style="color:#fff;border-color:rgba(255,255,255,0.45)" target="_blank" rel="noopener">
                 فتح في الخرائط
               </a>
             </div>
@@ -724,7 +750,7 @@
                 </select>
               </label>
             </div>
-            <a class="btn btn-primary" id="whatsappBookingBtn" href="https://wa.me/201035775753" target="_blank" rel="noopener">
+            <a class="btn btn-primary" id="whatsappBookingBtn" href="https://wa.me/201201661979" target="_blank" rel="noopener">
                (اضغط لإرسال رسالة عبر واتساب)
             </a>
           </div>
@@ -741,7 +767,7 @@
     <div class="modal-box">
       <div class="modal-top">
         <span id="modalTitle">معاينة</span>
-        <button class="btn btn-outline" id="closeModal" style="padding:6px 14px">إغلاق</button>
+        <button class="btn btn-outline" id="closeModal" style="padding:6px 14px" type="button">إغلاق</button>
       </div>
       <img id="modalImg" alt="" />
     </div>
@@ -752,6 +778,19 @@
     // أماكن وضع الصور (استبدل "" برابط صورة https://... أو اسم ملف في نفس المجلد)
     // =========================================================================
     const HERO_IMAGE_URL = "photo8.jpg"; // مثال: "clinic-hero.jpg" أو "https://example.com/hero.jpg"
+
+    // عنوان العيادة المستخدم في النص والخريطة ورابط واتساب
+    const CLINIC_ADDRESS = "العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم";
+    const MAP_QUERY = `${CLINIC_ADDRESS} مصر`;
+    const CLINIC_SHARE_URL = "https://maps.app.goo.gl/dzS48Tf2Srkc31U4A?g_st=ac";
+
+    const addressEl = document.getElementById("addressText");
+    const mapIframe = document.getElementById("clinicMapIframe");
+    const mapsLinkBtn = document.getElementById("mapsLinkBtn");
+
+    addressEl.textContent = CLINIC_ADDRESS;
+    mapIframe.src = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
+    mapsLinkBtn.href = CLINIC_SHARE_URL;
 
     const galleryData = [
       {
@@ -875,7 +914,7 @@
 
     // نسخ العنوان
     document.getElementById("copyAddrBtn").addEventListener("click", async () => {
-      const addr = document.getElementById("addressText").textContent;
+      const addr = addressEl.textContent.trim();
       try { await navigator.clipboard.writeText(addr); } catch (_) {}
       document.getElementById("copyNote").textContent = "تم نسخ العنوان.";
     });
@@ -887,7 +926,7 @@
 
     function updateWhatsAppLink() {
       const service = serviceSelect.value;
-      const address = document.getElementById("addressText").textContent.trim();
+      const address = addressEl.textContent.trim();
       const text =
         `مرحبًا، أرغب في حجز موعد - عيادة د. شريهان الليثي\n` +
         `نوع الكشف/الجلسة: ${service}\n` +
