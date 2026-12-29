@@ -507,4 +507,435 @@
 
     @media (max-width: 900px) {
       .hero, .about-box, .location-grid, .grid-3, .gallery-grid, .steps {
-        grid
+        grid-template-columns: 1fr;
+      }
+      .trust-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">
+        <div class="brand-mark">SL</div>
+        <div>
+          <strong>د. شريهان الليثي</strong>
+          <span>الجلدية • التجميل • الليزر</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#gallery">جولة في العيادة</a></li>
+          <li><a href="#why-dr">عن الدكتورة</a></li>
+          <li><a href="#location">العنوان والحجز</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary" href="#booking">احجز استشارتك</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <section class="hero">
+        <div>
+          <span class="pill">✦ رعاية طبية متكاملة للبشرة والشعر</span>
+          <h1>بشرتك تستاهل دقة الطب ولمسة الجمال مع د. شريهان الليثي</h1>
+          <p>
+            نجمع بين التشخيص الدقيق للأمراض الجلدية، وأحدث تقنيات الليزر لإزالة الشعر وعلاج التصبغات،
+            وإجراءات التجميل غير الجراحية بأسلوب هادئ وآمن يناسب طبيعة بشرتك.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">ابدأ التصفح واكتشف الخدمات</a>
+            <a class="btn btn-outline" href="#location">العنوان: العزيزة - الطريق الزراعي</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-box">
+              <strong>+10 سنوات</strong>
+              <span>خبرة جلدية وتجميل</span>
+            </div>
+            <div class="trust-box">
+              <strong>تشخيص فردي</strong>
+              <span>خطة لكل نوع بشرة</span>
+            </div>
+            <div class="trust-box">
+              <strong>تعقيم صارم</strong>
+              <span>معايير طبية معتمدة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <!-- [مكان صورة الهيرو الرئيسية] غيّر HERO_IMAGE_URL في الأسفل بصورة العيادة أو الدكتورة -->
+          <div class="photo-slot">
+            <span class="photo-tag">صورة 1: واجهة / دكتورة</span>
+            <img id="heroSvg" src="" alt="واجهة عيادة د. شريهان الليثي" />
+          </div>
+          <div class="hero-caption">
+            <div>
+              <strong>استقبال مريح وخصوصية تامة</strong>
+              <span>العزيزة • بجوار صيدلية د/إيمان نجم</span>
+            </div>
+            <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4)" href="#gallery">شاهد الصور</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="reveal">
+        <div class="sec-head">
+          <span class="pill">تخصصات العيادة</span>
+          <h2>علاجات جلدية، ليزر، وتجميل تحت سقف واحد</h2>
+          <p>اختر القسم اللي يهمك عشان تتعرف على تفاصيل الجلسات والنتائج المتوقعة.</p>
+        </div>
+
+        <div class="filters" id="filters">
+          <button class="chip active" data-filter="all">الكل</button>
+          <button class="chip" data-filter="derma">الجلدية</button>
+          <button class="chip" data-filter="laser">الليزر</button>
+          <button class="chip" data-filter="aesthetic">التجميل</button>
+        </div>
+
+        <div class="grid-3" id="servicesGrid">
+          <article class="card" data-cat="derma">
+            <div class="icon-badge">01</div>
+            <h3>علاج حب الشباب وآثاره</h3>
+            <p>تقييم عميق لسبب الحبوب والالتهابات مع بروتوكولات علاجية تمنع الندبات وتحسن ملمس الجلد.</p>
+          </article>
+          <article class="card" data-cat="derma">
+            <div class="icon-badge">02</div>
+            <h3>الإكزيما والصدفية والحساسية</h3>
+            <p>متابعة دقيقة للحالات المزمنة والموسمية وتهدئة الحكة مع ترميم حاجز البشرة الطبيعي.</p>
+          </article>
+          <article class="card" data-cat="laser">
+            <div class="icon-badge">03</div>
+            <h3>إزالة الشعر بالليزر</h3>
+            <p>جلسات مريحة وسريعة تراعي اختلاف درجات البشرة وكثافة الشعر لتقليل النمو تدريجياً بأمان.</p>
+          </article>
+          <article class="card" data-cat="laser">
+            <div class="icon-badge">04</div>
+            <h3>ليزر التصبغات والمسام</h3>
+            <p>استهداف الكلف، آثار الشمس، والمسام الواسعة لتوحيد اللون واستعادة صفاء البشرة.</p>
+          </article>
+          <article class="card" data-cat="aesthetic">
+            <div class="icon-badge">05</div>
+            <h3>نضارة وميزوثيرابي وبلازما</h3>
+            <p>تغذية عميقة للبشرة وفروة الرأس لتحفيز الكولاجين وتقليل تساقط الشعر بمظهر طبيعي.</p>
+          </article>
+          <article class="card" data-cat="aesthetic">
+            <div class="icon-badge">06</div>
+            <h3>تقشير طبي وتجديد البشرة</h3>
+            <p>جلسات تقشير مدروسة حسب حساسية الجلد لإزالة الخلايا الميتة وإبراز إشراقة صحية.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" class="reveal">
+        <div class="sec-head">
+          <span class="pill">صور ومعاينة</span>
+          <h2>نظرة أقرب على أجواء العيادة والاهتمام بالبشرة</h2>
+          <p>اضغط على أي صورة لتكبيرها واستعراض تفاصيلها. (عدّل روابط الصور من مصفوفة <code>galleryData</code> في الأسفل)</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <section id="why-dr" class="reveal">
+        <div class="about-box">
+          <div>
+            <span class="pill">لماذا د. شريهان الليثي؟</span>
+            <h2 style="margin:12px 0 10px;color:var(--brown-dark)">خبرة طبية واضحة.. بدون مبالغة أو عشوائية</h2>
+            <p style="color:var(--muted);margin:0">
+              كثير من مشاكل الجلد بتسوء بسبب وصفات عشوائية أو جلسات غير مناسبة. هنا يبدأ كل شيء بفحص
+              حقيقي يشرح لك السبب، البدائل، والمدة المتوقعة للتحسن بصراحة.
+            </p>
+            <ul class="checklist">
+              <li>توازن بين العلاج الطبي للجلدية واللمسة التجميلية الطبيعية.</li>
+              <li>ضبط طاقة الليزر والمنتجات حسب حساسية بشرتك لتقليل التهيج.</li>
+              <li>متابعة ما بعد الجلسات وتوضيح الروتين اليومي خطوة بخطوة.</li>
+            </ul>
+          </div>
+          <div class="card" style="background:var(--brown-dark);color:var(--bg)">
+            <h3 style="color:var(--beige)">مؤشر رضا المتابعين</h3>
+            <p style="color:#efe4d6;font-size:0.92rem">بناءً على تقييمات الزيارات والمتابعة الدورية داخل العيادة.</p>
+            <div style="margin-top:16px">
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem"><span>وضوح التشخيص</span><span>98%</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.18);border-radius:99px;margin:6px 0 14px"><div style="width:98%;height:100%;background:var(--beige);border-radius:99px"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem"><span>راحة جلسات الليزر</span><span>96%</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.18);border-radius:99px;margin:6px 0 14px"><div style="width:96%;height:100%;background:var(--beige);border-radius:99px"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.9rem"><span>الالتزام بالنظافة والتعقيم</span><span>100%</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.18);border-radius:99px;margin:6px 0"><div style="width:100%;height:100%;background:var(--beige);border-radius:99px"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <div class="sec-head">
+          <span class="pill">رحلة الزيارة</span>
+          <h2>إزاي بتتم الزيارة من أول دخولك؟</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h3>الكشف والتقييم</h3><p style="color:var(--muted);margin:0">مناقشة التاريخ المرضي وفحص الجلد بدقة.</p></div>
+          <div class="step"><div class="step-num">2</div><h3>خطة واضحة</h3><p style="color:var(--muted);margin:0">تحديد العلاج أو جلسات الليزر الأنسب ليك.</p></div>
+          <div class="step"><div class="step-num">3</div><h3>تنفيذ الجلسة</h3><p style="color:var(--muted);margin:0">تطبيق آمن بأدوات معقمة ومتابعة فورية.</p></div>
+          <div class="step"><div class="step-num">4</div><h3>روتين المتابعة</h3><p style="color:var(--muted);margin:0">إرشادات منزلية للحفاظ على النتيجة.</p></div>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <div class="sec-head">
+          <span class="pill">أسئلة شائعة</span>
+          <h2>إجابات سريعة قبل الحجز</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>هل الجلسات مناسبة للبشرة الحساسة أو السمراء؟</summary>
+            <p>نعم، يتم اختيار البروتوكول العلاجي وإعدادات الليزر بعد تقييم درجة البشرة وحساسيتها.</p>
+          </details>
+          <details>
+            <summary>أستعد إزاي قبل جلسة الليزر؟</summary>
+            <p>يُفضّل تجنب التقشير القوي أو الشمس المباشرة لعدة أيام قبل الجلسة، وسيتم تأكيد التفاصيل عند الحجز.</p>
+          </details>
+          <details>
+            <summary>هل يوجد علاج لتساقط الشعر بجانب التجميل؟</summary>
+            <p>بالتأكيد، نجمع بين الفحص الطبي للغدد/الفيتامينات إن لزم وجلسات التقوية الموضعية.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="location" class="reveal">
+        <div class="sec-head">
+          <span class="pill">الوصول والحجز</span>
+          <h2>عنوان العيادة والحجز المباشر</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="address-card">
+            <h3>موقع العيادة</h3>
+            <address class="address-line" id="addressText" style="font-style:normal">
+              العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم
+            </address>
+            <p class="address-sub">سهولة وصول من الطريق الرئيسي، ومواعيد منظمة لتقليل الانتظار.</p>
+
+            <div class="map-frame">
+              <iframe
+                id="clinicMapIframe"
+                title="خريطة موقع عيادة د. شريهان الليثي"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" style="background:var(--beige);color:var(--brown-dark)" id="copyAddrBtn" type="button">نسخ العنوان</button>
+              <a class="btn btn-outline" id="mapsLinkBtn" style="color:#fff;border-color:rgba(255,255,255,0.45)" target="_blank" rel="noopener">
+                فتح في الخرائط
+              </a>
+            </div>
+            <div id="copyNote" style="margin-top:10px;color:var(--beige);font-size:0.9rem"></div>
+          </div>
+
+          <div class="booking-box" id="booking">
+            <h3>احجز موعدك على واتساب مباشرة</h3>
+            <p>بدون كتابة بيانات في الموقع — اضغط حجز وهيفتح لك واتساب العيادة على الرقم <strong>01201661979</strong>.</p>
+            <div>
+              <label for="serviceSelect">اختر نوع الكشف أو الجلسة (اختياري)
+                <select id="serviceSelect">
+                  <option>كشف جلدية عام</option>
+                  <option>جلسة ليزر لإزالة الشعر</option>
+                  <option>علاج تصبغات وآثار حبوب</option>
+                  <option>نضارة وتجميل / شعر</option>
+                </select>
+              </label>
+            </div>
+            <a class="btn btn-primary" id="whatsappBookingBtn" href="https://wa.me/201201661979" target="_blank" rel="noopener">
+               (اضغط لإرسال رسالة عبر واتساب)
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    عيادة د. شريهان الليثي للجلدية والتجميل والليزر • العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span id="modalTitle">معاينة</span>
+        <button class="btn btn-outline" id="closeModal" style="padding:6px 14px" type="button">إغلاق</button>
+      </div>
+      <img id="modalImg" alt="" />
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // أماكن وضع الصور (استبدل "" برابط صورة https://... أو اسم ملف في نفس المجلد)
+    // =========================================================================
+    const HERO_IMAGE_URL = "photo8.jpg"; // مثال: "clinic-hero.jpg" أو "https://example.com/hero.jpg"
+
+    // عنوان العيادة المستخدم في النص والخريطة ورابط واتساب
+    const CLINIC_ADDRESS = "العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم";
+    const MAP_QUERY = `${CLINIC_ADDRESS} مصر`;
+    const CLINIC_SHARE_URL = "https://maps.app.goo.gl/dzS48Tf2Srkc31U4A?g_st=ac";
+
+    const addressEl = document.getElementById("addressText");
+    const mapIframe = document.getElementById("clinicMapIframe");
+    const mapsLinkBtn = document.getElementById("mapsLinkBtn");
+
+    addressEl.textContent = CLINIC_ADDRESS;
+    mapIframe.src = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
+    mapsLinkBtn.href = CLINIC_SHARE_URL;
+
+    const galleryData = [
+      {
+        tag: "صورة 2: الاستقبال",
+        title: "غرفة الاستقبال والانتظار",
+        sub: "إضاءة دافئة وخصوصية كاملة",
+        accent: "#f6f1ea",
+        imgUrl: "photo5.jpg"
+      },
+      {
+        tag: "صورة 3: الليزر",
+        title: "وحدة الليزر والعناية بالبشرة",
+        sub: "أجهزة مضبوطة حسب نوع الجلد",
+        accent: "#d8c3a5",
+        imgUrl: "photo1.jpg"
+      },
+      {
+        tag: "صورة 4: النضارة",
+        title: "بروتوكول النضارة والتقشير",
+        sub: "نتائج متدرجة تحافظ على الملمس",
+        accent: "#b88b5a",
+        imgUrl: "photo3.jpg"
+      },
+      {
+        tag: "صورة 5: الشعر",
+        title: "علاج الشعر وفروة الرأس",
+        sub: "تشخيص يبدأ من الجذور",
+        accent: "#ede4d8",
+        imgUrl: "photo4.jpg"
+      }
+    ];
+
+    function makeSvgDataUrl(title, subtitle, accent) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b2619"/>
+              <stop offset="55%" stop-color="#754f35"/>
+              <stop offset="100%" stop-color="#d8c3a5"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="540" fill="url(#g)"/>
+          <circle cx="740" cy="120" r="150" fill="${accent}" opacity="0.22"/>
+          <circle cx="150" cy="450" r="190" fill="#fbf8f4" opacity="0.14"/>
+          <rect x="65" y="70" width="770" height="400" rx="28" fill="none" stroke="#f6f1ea" stroke-opacity="0.35" stroke-width="2"/>
+          <text x="835" y="235" text-anchor="end" fill="#fbf8f4" font-family="Cairo,sans-serif" font-size="46" font-weight="800">${title}</text>
+          <text x="835" y="295" text-anchor="end" fill="#efe4d6" font-family="Cairo,sans-serif" font-size="25">${subtitle}</text>
+          <text x="835" y="425" text-anchor="end" fill="#d8c3a5" font-family="Cairo,sans-serif" font-size="20">د. شريهان الليثي • الجلدية والتجميل والليزر</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const heroImgEl = document.getElementById("heroSvg");
+    const fallbackHero = makeSvgDataUrl("أناقة وهدوء طبي", "فحص جلدي دقيق • ليزر • تجميل", "#e6ccb2");
+    heroImgEl.src = HERO_IMAGE_URL.trim() || fallbackHero;
+    heroImgEl.onerror = () => { heroImgEl.src = fallbackHero; };
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+
+    galleryData.forEach((item) => {
+      const fallbackSrc = makeSvgDataUrl(item.title, item.sub, item.accent);
+      const finalSrc = (item.imgUrl && item.imgUrl.trim()) ? item.imgUrl.trim() : fallbackSrc;
+
+      const el = document.createElement("div");
+      el.className = "gallery-item";
+      el.innerHTML = `
+        <div class="photo-slot">
+          <span class="photo-tag">${item.tag}</span>
+          <img src="${finalSrc}" alt="${item.title}" />
+        </div>
+        <div class="gallery-meta">
+          <div><strong>${item.title}</strong><span>${item.sub}</span></div>
+          <span style="font-weight:800;color:var(--brown)">تكبير ↗</span>
+        </div>`;
+
+      const imgEl = el.querySelector("img");
+      imgEl.onerror = () => { imgEl.src = fallbackSrc; };
+
+      el.addEventListener("click", () => {
+        modalTitle.textContent = item.title;
+        modalImg.src = imgEl.src;
+        modal.classList.add("open");
+      });
+      galleryGrid.appendChild(el);
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // فلترة الخدمات
+    const chips = document.querySelectorAll(".chip");
+    const cards = document.querySelectorAll("#servicesGrid .card");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const f = chip.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (f === "all" || card.dataset.cat === f) ? "block" : "none";
+        });
+      });
+    });
+
+    // شريط التقدم والظهور عند التمرير
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : "0%";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((sec) => observer.observe(sec));
+
+    // نسخ العنوان
+    document.getElementById("copyAddrBtn").addEventListener("click", async () => {
+      const addr = addressEl.textContent.trim();
+      try { await navigator.clipboard.writeText(addr); } catch (_) {}
+      document.getElementById("copyNote").textContent = "تم نسخ العنوان.";
+    });
+
+    // تحديث رابط واتساب حسب نوع الكشف المختار
+    const clinicPhone = "201201661979";
+    const serviceSelect = document.getElementById("serviceSelect");
+    const waBtn = document.getElementById("whatsappBookingBtn");
+
+    function updateWhatsAppLink() {
+      const service = serviceSelect.value;
+      const address = addressEl.textContent.trim();
+      const text =
+        `مرحبًا، أرغب في حجز موعد - عيادة د. شريهان الليثي\n` +
+        `نوع الكشف/الجلسة: ${service}\n` +
+        `العنوان: ${address}`;
+      waBtn.href = `https://wa.me/${clinicPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    serviceSelect.addEventListener("change", updateWhatsAppLink);
+    updateWhatsAppLink();
+  </script>
+</body>
+</html>
