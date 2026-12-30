@@ -944,7 +944,7 @@
     // =========================================================================
     const HERO_IMAGE_URL = "photo8.jpg";
 
-    // عنوان العيادة المستخدم في النص والخريطة ورابط واتساب
+    // عنوان العيادة المستخدم في النص والخريطة
     const CLINIC_ADDRESS = "العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم";
     const MAP_QUERY = `${CLINIC_ADDRESS} مصر`;
     const CLINIC_SHARE_URL = "https://maps.app.goo.gl/dzS48Tf2Srkc31U4A?g_st=ac";
@@ -1099,18 +1099,14 @@
       sun: "تغمق بسرعة"
     };
 
-    function buildWhatsAppUrl(customSummary = "") {
+    function buildBookingWhatsAppUrl() {
       const service = serviceSelect.value;
-      const address = addressEl.textContent.trim();
-      const lines = [
-        "مرحبًا، أرغب في حجز موعد - عيادة د. شريهان الليثي",
-        `نوع الكشف/الجلسة: ${service}`
-      ];
-      if (customSummary) {
-        lines.push(`نتيجة اختبار البشرة: ${customSummary}`);
-      }
-      lines.push(`العنوان: ${address}`);
-      return `https://wa.me/${clinicPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
+      return `https://wa.me/${clinicPhone}?text=${encodeURIComponent(`أرغب في حجز موعد مع د.شريهان لـ ${service}`)}`;
+    }
+
+    function buildQuizWhatsAppUrl() {
+      const condition = `بشرة ${quizState.type}، ${quizState.goal}، ورد فعلها مع الشمس ${quizState.sun}`;
+      return `https://wa.me/${clinicPhone}?text=${encodeURIComponent(`أرغب في حجز موعد مع د.شريهان وحالتي تقريباً ${condition}`)}`;
     }
 
     function updateQuizUI() {
@@ -1128,9 +1124,8 @@
       }
 
       serviceSelect.value = quizState.service;
-      const url = buildWhatsAppUrl(summary);
-      quizWhatsappBtn.href = url;
-      waBtn.href = url;
+      quizWhatsappBtn.href = buildQuizWhatsAppUrl();
+      waBtn.href = buildBookingWhatsAppUrl();
     }
 
     document.querySelectorAll(".quiz-step").forEach((step) => {
@@ -1149,10 +1144,7 @@
     });
 
     serviceSelect.addEventListener("change", () => {
-      const summary = `${quizState.type} • ${quizState.goal} • الشمس: ${quizState.sun}`;
-      const url = buildWhatsAppUrl(summary);
-      waBtn.href = url;
-      quizWhatsappBtn.href = url;
+      waBtn.href = buildBookingWhatsAppUrl();
     });
 
     updateQuizUI();
