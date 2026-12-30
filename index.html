@@ -554,6 +554,12 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    .footer-tagline {
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--brown-dark);
+    }
 
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -598,7 +604,7 @@
           <h1>بشرتك تستاهل دقة الطب ولمسة الجمال مع د. شريهان الليثي</h1>
           <p>
             نجمع بين التشخيص الدقيق للأمراض الجلدية، وأحدث تقنيات الليزر لإزالة الشعر وعلاج التصبغات،
-            وإجراءات التجميل غير الجراحية بأسلوب هادئ وآمن يناسب طبيعة بشرتك.
+            والبوتوكس وإجراءات التجميل غير الجراحية بأسلوب هادئ وآمن يناسب طبيعة بشرتك.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#skin-quiz">اختبر نوع بشرتك في 30 ثانية</a>
@@ -639,7 +645,7 @@
       <section id="services" class="reveal">
         <div class="sec-head">
           <span class="pill">تخصصات العيادة</span>
-          <h2>علاجات جلدية، ليزر، وتجميل تحت سقف واحد</h2>
+          <h2>علاجات جلدية، ليزر، وبوتوكس وتجميل تحت سقف واحد</h2>
           <p>اختر القسم اللي يهمك عشان تتعرف على تفاصيل الجلسات والنتائج المتوقعة.</p>
         </div>
 
@@ -673,11 +679,16 @@
           </article>
           <article class="card" data-cat="aesthetic">
             <div class="icon-badge">05</div>
+            <h3>البوتوكس والفيلر</h3>
+            <p>تخفيف خطوط التعبير في الجبهة وحوالين العين مع الحفاظ على حركة طبيعية للوجه بدون مبالغة.</p>
+          </article>
+          <article class="card" data-cat="aesthetic">
+            <div class="icon-badge">06</div>
             <h3>نضارة وميزوثيرابي وبلازما</h3>
             <p>تغذية عميقة للبشرة وفروة الرأس لتحفيز الكولاجين وتقليل تساقط الشعر بمظهر طبيعي.</p>
           </article>
           <article class="card" data-cat="aesthetic">
-            <div class="icon-badge">06</div>
+            <div class="icon-badge">07</div>
             <h3>تقشير طبي وتجديد البشرة</h3>
             <p>جلسات تقشير مدروسة حسب حساسية الجلد لإزالة الخلايا الميتة وإبراز إشراقة صحية.</p>
           </article>
@@ -706,6 +717,7 @@
             <div class="quiz-options">
               <button class="quiz-opt active" data-val="علاج تصبغات وآثار حبوب" data-service="علاج تصبغات وآثار حبوب" type="button">تصبغات وآثار حبوب</button>
               <button class="quiz-opt" data-val="جلسة ليزر لإزالة الشعر" data-service="جلسة ليزر لإزالة الشعر" type="button">إزالة شعر بالليزر</button>
+              <button class="quiz-opt" data-val="البوتوكس والفيلر" data-service="البوتوكس والفيلر" type="button">تجاعيد تعبيرية / بوتوكس</button>
               <button class="quiz-opt" data-val="نضارة وتجميل / شعر" data-service="نضارة وتجميل / شعر" type="button">نضارة أو تساقط شعر</button>
               <button class="quiz-opt" data-val="كشف جلدية عام" data-service="كشف جلدية عام" type="button">حساسية أو التهاب</button>
             </div>
@@ -752,7 +764,7 @@
               حقيقي يشرح لك السبب، البدائل، والمدة المتوقعة للتحسن بصراحة.
             </p>
             <ul class="checklist">
-              <li>توازن بين العلاج الطبي للجلدية واللمسة التجميلية الطبيعية.</li>
+              <li>توازن بين العلاج الطبي للجلدية واللمسة التجميلية الطبيعية (بوتوكس، فيلر، نضارة).</li>
               <li>ضبط طاقة الليزر والمنتجات حسب حساسية بشرتك لتقليل التهيج.</li>
               <li>متابعة ما بعد الجلسات وتوضيح الروتين اليومي خطوة بخطوة.</li>
             </ul>
@@ -847,6 +859,7 @@
                   <option>كشف جلدية عام</option>
                   <option>جلسة ليزر لإزالة الشعر</option>
                   <option>علاج تصبغات وآثار حبوب</option>
+                  <option>البوتوكس والفيلر</option>
                   <option>نضارة وتجميل / شعر</option>
                 </select>
               </label>
@@ -861,7 +874,8 @@
   </main>
 
   <footer>
-    عيادة د. شريهان الليثي للجلدية والتجميل والليزر • العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم
+    <div>عيادة د. شريهان الليثي للجلدية والتجميل والليزر • العزيزة – الطريق الزراعي، بجوار صيدلية د/إيمان نجم</div>
+    <div class="footer-tagline">نضارتك تبدأ من هنا</div>
   </footer>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true">
@@ -1053,7 +1067,9 @@
       const summary = `${quizState.type} • ${quizState.goal} • الشمس: ${quizState.sun}`;
       quizTitle.textContent = `الترشيح المبدئي: ${summary}`;
 
-      if (quizState.type === "حساسة جداً" || quizState.sun === "تحمر وتتهيج") {
+      if (quizState.goal === "البوتوكس والفيلر") {
+        quizDesc.textContent = "تقييم خطوط التعبير وتحديد جرعة البوتوكس أو الفيلر المناسبة لنتيجة طبيعية.";
+      } else if (quizState.type === "حساسة جداً" || quizState.sun === "تحمر وتتهيج") {
         quizDesc.textContent = "الأولوية لتهدئة حاجز البشرة وتقليل التهيج قبل أي إجراء قوي.";
       } else if (quizState.goal === "جلسة ليزر لإزالة الشعر") {
         quizDesc.textContent = "تحديد طاقة الليزر ونوع الجهاز الأنسب لدرجة بشرتك وكثافة الشعر.";
